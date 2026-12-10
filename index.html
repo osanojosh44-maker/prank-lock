@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows Security Alert</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.screen {
+    width: 100%;
+    min-height: 100vh;
+    background: radial-gradient(circle, #310000, #080808 70%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    text-align: center;
+}
+
+.panel {
+    max-width: 520px;
+    width: 100%;
+    border: 2px solid #ff2525;
+    padding: 35px 25px;
+    background: rgba(0,0,0,.9);
+    box-shadow: 0 0 35px #ff000055;
+    border-radius: 12px;
+}
+
+.warning {
+    color: #ff2929;
+    font-size: 42px;
+    font-weight: bold;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .35; }
+}
+
+h1 {
+    color: #ff2929;
+    font-size: 30px;
+}
+
+.message {
+    color: #ccc;
+    line-height: 1.7;
+}
+
+.amount {
+    font-size: 52px;
+    color: #00ff91;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+button {
+    border: none;
+    padding: 15px 25px;
+    background: #e60000;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    width: 100%;
+    margin-top: 15px;
+}
+
+button:hover {
+    background: #ff3333;
+}
+
+.secondary {
+    background: #333;
+}
+
+input {
+    padding: 14px;
+    width: 100%;
+    margin-top: 15px;
+    border: 1px solid #555;
+    background: #171717;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+}
+
+.hidden {
+    display: none;
+}
+
+.small {
+    font-size: 12px;
+    color: #888;
+    margin-top: 25px;
+}
+
+#musicStatus {
+    color: #00ff91;
+    margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="screen">
+    <div class="panel">
+
+        <div class="warning">⚠</div>
+
+        <h1>WINDOWS SECURITY ALERT</h1>
+
+        <p class="message">
+            Your computer has entered a simulated
+            security lockdown experience.
+        </p>
+
+        <div id="startSection">
+            <button onclick="startPrank()">
+                START EXPERIENCE
+            </button>
+        </div>
+
+        <div id="paymentSection" class="hidden">
+
+            <h2>EXPERIENCE LOCKED</h2>
+
+            <p class="message">
+                Complete the unlock challenge below.
+            </p>
+
+            <div class="amount">KES 100</div>
+
+            <p>Simulated M-Pesa unlock request</p>
+
+            <input
+                id="phone"
+                type="tel"
+                placeholder="Enter phone number"
+            >
+
+            <button onclick="simulatePayment()">
+                SIMULATE PAYMENT
+            </button>
+
+            <p id="status"></p>
+        </div>
+
+        <div id="successSection" class="hidden">
+            <h1 style="color:#00ff91">
+                EXPERIENCE UNLOCKED!
+            </h1>
+
+            <p>😂 GOT YOU! THIS WAS A PRANK!</p>
+
+            <button onclick="location.reload()">
+                REPLAY
+            </button>
+        </div>
+
+        <p id="musicStatus">Music not started</p>
+
+        <button class="secondary" onclick="emergencyExit()">
+            EXIT PRANK
+        </button>
+
+        <p class="small">
+            Demonstration prank only. No real system lock
+            or payment is performed.
+        </p>
+
+    </div>
+</div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+const music = document.getElementById("music");
+
+async function startPrank() {
+
+    document.getElementById("startSection")
+        .classList.add("hidden");
+
+    document.getElementById("paymentSection")
+        .classList.remove("hidden");
+
+    try {
+        music.volume = 0.7;
+        await music.play();
+
+        document.getElementById("musicStatus")
+            .textContent = "♫ MUSIC PLAYING";
+    } catch(error) {
+        document.getElementById("musicStatus")
+            .textContent = "Add music.mp3 to enable music";
+    }
+
+    if (document.documentElement.requestFullscreen) {
+        document.documentElement.requestFullscreen()
+            .catch(() => {});
+    }
+}
+
+function simulatePayment() {
+
+    const phone = document.getElementById("phone").value;
+
+    if(phone.trim().length < 9) {
+        document.getElementById("status")
+            .textContent = "Enter a valid phone number.";
+        return;
+    }
+
+    document.getElementById("status")
+        .textContent = "Processing simulated payment...";
+
+    setTimeout(() => {
+
+        document.getElementById("paymentSection")
+            .classList.add("hidden");
+
+        document.getElementById("successSection")
+            .classList.remove("hidden");
+
+        music.pause();
+
+    }, 2500);
+}
+
+function emergencyExit() {
+
+    music.pause();
+
+    if(document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+    }
+
+    document.body.innerHTML = `
+        <div style="
+            background:#080808;
+            color:white;
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            text-align:center;
+            font-family:Arial;
+        ">
+            <div>
+                <h1>😂 PRANK OVER!</h1>
+                <p>Your computer was never locked.</p>
+                <button onclick="location.reload()"
+                    style="padding:15px;background:#e60000;
+                    color:white;border:0;border-radius:5px;">
+                    PLAY AGAIN
+                </button>
+            </div>
+        </div>
+    `;
+}
+
+</script>
+
+</body>
+</html>

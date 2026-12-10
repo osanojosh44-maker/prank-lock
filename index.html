@@ -3,193 +3,166 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Windows Security Alert</title>
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing:border-box; }
 
 body {
-    margin: 0;
-    background: #080808;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-}
-
-.screen {
-    width: 100%;
-    min-height: 100vh;
-    background: radial-gradient(circle, #310000, #080808 70%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    text-align: center;
+    margin:0;
+    min-height:100vh;
+    background:radial-gradient(circle,#310000,#080808 70%);
+    color:white;
+    font-family:Arial,sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
 }
 
 .panel {
-    max-width: 520px;
-    width: 100%;
-    border: 2px solid #ff2525;
-    padding: 35px 25px;
-    background: rgba(0,0,0,.9);
-    box-shadow: 0 0 35px #ff000055;
-    border-radius: 12px;
+    width:100%;
+    max-width:520px;
+    padding:35px 25px;
+    background:#080808;
+    border:2px solid #ff2525;
+    border-radius:12px;
+    box-shadow:0 0 35px #ff000055;
 }
 
 .warning {
-    color: #ff2929;
-    font-size: 42px;
-    font-weight: bold;
-    animation: blink 1s infinite;
+    font-size:55px;
+    color:red;
+    animation:blink 1s infinite;
 }
 
 @keyframes blink {
-    50% { opacity: .35; }
+    50% { opacity:.3; }
 }
 
-h1 {
-    color: #ff2929;
-    font-size: 30px;
-}
+h1 { color:#ff2929; }
 
 .message {
-    color: #ccc;
-    line-height: 1.7;
+    color:#ccc;
+    line-height:1.7;
 }
 
 .amount {
-    font-size: 52px;
-    color: #00ff91;
-    font-weight: bold;
-    margin: 20px 0;
-}
-
-button {
-    border: none;
-    padding: 15px 25px;
-    background: #e60000;
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    border-radius: 6px;
-    width: 100%;
-    margin-top: 15px;
-}
-
-button:hover {
-    background: #ff3333;
-}
-
-.secondary {
-    background: #333;
+    color:#00ff91;
+    font-size:48px;
+    font-weight:bold;
+    margin:20px;
 }
 
 input {
-    padding: 14px;
-    width: 100%;
-    margin-top: 15px;
-    border: 1px solid #555;
-    background: #171717;
-    color: white;
-    font-size: 16px;
-    border-radius: 5px;
+    width:100%;
+    padding:15px;
+    margin:12px 0;
+    background:#171717;
+    color:white;
+    border:1px solid #555;
+    border-radius:5px;
+    font-size:16px;
 }
 
-.hidden {
-    display: none;
+button {
+    width:100%;
+    padding:15px;
+    margin-top:12px;
+    border:0;
+    border-radius:6px;
+    background:#e60000;
+    color:white;
+    font-size:16px;
+    font-weight:bold;
+    cursor:pointer;
 }
+
+button:disabled {
+    opacity:.5;
+    cursor:wait;
+}
+
+.secondary { background:#333; }
+
+.success { color:#00ff91; }
+
+.hidden { display:none; }
 
 .small {
-    font-size: 12px;
-    color: #888;
-    margin-top: 25px;
+    font-size:12px;
+    color:#888;
+    margin-top:25px;
 }
 
-#musicStatus {
-    color: #00ff91;
-    margin-top: 15px;
+#status {
+    color:#00ff91;
+    line-height:1.6;
+    margin-top:15px;
 }
 </style>
 </head>
 
 <body>
 
-<div class="screen">
-    <div class="panel">
+<div class="panel">
 
-        <div class="warning">⚠</div>
+    <div class="warning">⚠</div>
 
-        <h1>WINDOWS SECURITY ALERT</h1>
+    <h1>WINDOWS SECURITY ALERT</h1>
+
+    <p class="message">
+        Welcome to the simulated security lockdown experience.
+    </p>
+
+    <div id="startSection">
+        <button onclick="startPrank()">
+            START EXPERIENCE
+        </button>
+    </div>
+
+    <div id="paymentSection" class="hidden">
+
+        <h2>EXPERIENCE LOCKED</h2>
 
         <p class="message">
-            Your computer has entered a simulated
-            security lockdown experience.
+            Want to support this prank? You can make an
+            optional contribution.
         </p>
 
-        <div id="startSection">
-            <button onclick="startPrank()">
-                START EXPERIENCE
-            </button>
-        </div>
+        <div class="amount">KES 100</div>
 
-        <div id="paymentSection" class="hidden">
+        <input
+            id="phone"
+            type="tel"
+            placeholder="Safaricom number e.g. 0712345678"
+        >
 
-            <h2>EXPERIENCE LOCKED</h2>
-
-            <p class="message">
-                Complete the unlock challenge below.
-            </p>
-
-            <div class="amount">KES 100</div>
-
-            <p>Simulated M-Pesa unlock request</p>
-
-            <input
-                id="phone"
-                type="tel"
-                placeholder="Enter phone number"
-            >
-
-            <button onclick="simulatePayment()">
-                SIMULATE PAYMENT
-            </button>
-
-            <p id="status"></p>
-        </div>
-
-        <div id="successSection" class="hidden">
-            <h1 style="color:#00ff91">
-                EXPERIENCE UNLOCKED!
-            </h1>
-
-            <p>😂 GOT YOU! THIS WAS A PRANK!</p>
-
-            <button onclick="location.reload()">
-                REPLAY
-            </button>
-        </div>
-
-        <p id="musicStatus">Music not started</p>
-
-        <button class="secondary" onclick="emergencyExit()">
-            EXIT PRANK
+        <button id="payButton" onclick="requestPayment()">
+            REQUEST M-PESA STK PUSH
         </button>
 
-        <p class="small">
-            Demonstration prank only. No real system lock
-            or payment is performed.
-        </p>
+        <p id="status"></p>
 
     </div>
+
+    <div id="successSection" class="hidden">
+        <h1 class="success">PAYMENT CONFIRMED!</h1>
+        <p>😂 GOT YOU! THIS WAS A PRANK!</p>
+        <button onclick="location.reload()">REPLAY</button>
+    </div>
+
+    <button class="secondary" onclick="emergencyExit()">
+        EXIT PRANK
+    </button>
+
+    <p class="small">
+        Prank experience. Contributions are voluntary.
+        No device is actually locked.
+    </p>
+
 </div>
 
 <audio id="music" loop>
@@ -199,6 +172,8 @@ input {
 <script>
 
 const music = document.getElementById("music");
+
+let checking = false;
 
 async function startPrank() {
 
@@ -211,12 +186,8 @@ async function startPrank() {
     try {
         music.volume = 0.7;
         await music.play();
-
-        document.getElementById("musicStatus")
-            .textContent = "♫ MUSIC PLAYING";
     } catch(error) {
-        document.getElementById("musicStatus")
-            .textContent = "Add music.mp3 to enable music";
+        console.log("Music could not start:", error);
     }
 
     if (document.documentElement.requestFullscreen) {
@@ -225,60 +196,141 @@ async function startPrank() {
     }
 }
 
-function simulatePayment() {
+function normalizePhone(value) {
 
-    const phone = document.getElementById("phone").value;
+    let phone = value.replace(/\D/g, "");
 
-    if(phone.trim().length < 9) {
-        document.getElementById("status")
-            .textContent = "Enter a valid phone number.";
+    if (phone.startsWith("0")) {
+        phone = "254" + phone.slice(1);
+    } else if (phone.startsWith("7") || phone.startsWith("1")) {
+        phone = "254" + phone;
+    }
+
+    return phone;
+}
+
+async function requestPayment() {
+
+    const phone = normalizePhone(
+        document.getElementById("phone").value
+    );
+
+    const button = document.getElementById("payButton");
+    const status = document.getElementById("status");
+
+    if (!/^254[17]\d{8}$/.test(phone)) {
+        status.textContent = "Enter a valid Kenyan phone number.";
         return;
     }
 
-    document.getElementById("status")
-        .textContent = "Processing simulated payment...";
+    button.disabled = true;
+    status.textContent = "Sending M-Pesa request...";
 
-    setTimeout(() => {
+    try {
 
-        document.getElementById("paymentSection")
-            .classList.add("hidden");
+        const response = await fetch(
+            "/.netlify/functions/stk-push",
+            {
+                method:"POST",
+                headers:{
+                    "Content-Type":"application/json"
+                },
+                body:JSON.stringify({phone})
+            }
+        );
 
-        document.getElementById("successSection")
-            .classList.remove("hidden");
+        const result = await response.json();
 
-        music.pause();
+        if (!response.ok || !result.success) {
+            throw new Error(result.error || "STK request failed.");
+        }
 
-    }, 2500);
+        status.textContent =
+            "Check your phone for the M-Pesa prompt. Waiting for confirmation...";
+
+        checkPayment(result.checkoutRequestId);
+
+    } catch(error) {
+
+        status.textContent = error.message;
+        button.disabled = false;
+
+    }
+}
+
+async function checkPayment(id) {
+
+    if (checking) return;
+    checking = true;
+
+    const status = document.getElementById("status");
+    const button = document.getElementById("payButton");
+
+    for (let attempt = 0; attempt < 24; attempt++) {
+
+        await new Promise(resolve => setTimeout(resolve, 5000));
+
+        try {
+
+            const response = await fetch(
+                "/.netlify/functions/payment-status?id=" +
+                encodeURIComponent(id)
+            );
+
+            const result = await response.json();
+
+            if (result.status === "paid") {
+
+                checking = false;
+
+                document.getElementById("paymentSection")
+                    .classList.add("hidden");
+
+                document.getElementById("successSection")
+                    .classList.remove("hidden");
+
+                status.textContent = "";
+
+                return;
+            }
+
+            if (result.status === "failed") {
+
+                status.textContent =
+                    "Payment was not completed. No money was confirmed.";
+
+                button.disabled = false;
+                checking = false;
+                return;
+            }
+
+        } catch(error) {
+            console.log("Status check failed:", error);
+        }
+    }
+
+    status.textContent =
+        "Confirmation is taking longer than expected. You can exit or check again later.";
+
+    button.disabled = false;
+    checking = false;
 }
 
 function emergencyExit() {
 
     music.pause();
 
-    if(document.fullscreenElement) {
+    if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
     }
 
     document.body.innerHTML = `
-        <div style="
-            background:#080808;
-            color:white;
-            min-height:100vh;
-            display:flex;
-            align-items:center;
-            justify-content:center;
-            text-align:center;
-            font-family:Arial;
-        ">
-            <div>
-                <h1>😂 PRANK OVER!</h1>
-                <p>Your computer was never locked.</p>
-                <button onclick="location.reload()"
-                    style="padding:15px;background:#e60000;
-                    color:white;border:0;border-radius:5px;">
-                    PLAY AGAIN
-                </button>
-            </div>
+        <div style="text-align:center;margin:auto">
+            <h1>😂 PRANK OVER!</h1>
+            <p>Your computer was never locked.</p>
+            <button onclick="location.reload()">
+                PLAY AGAIN
+            </button>
         </div>
     `;
 }
